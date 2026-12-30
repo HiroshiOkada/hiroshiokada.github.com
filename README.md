@@ -28,7 +28,7 @@ git push origin main
 
 ## 初回の設定
 
-設定済みの項目は変更不要です。GitHub 側で次の設定を行います。
+このリポジトリの初回設定と公開確認は実施済みです。通常の公開は `main` への push だけで実行されます。再設定や別リポジトリで同じ構成を使う場合の手順は次のとおりです。
 
 1. **公開する変更を含む `main` を GitHub に反映します**。ローカルに `main` がなければ `master` の内容を引き継いで `git switch -c main` で作成し、あれば `git switch main` で切り替えてから、次を実行します。この push により、GitHub 上に `main` が作成されます。
    ```sh
@@ -36,10 +36,11 @@ git push origin main
    ```
 2. リポジトリの **Settings → General → Default branch** を `main` にします。既存の `master` は履歴として残せます。
 3. **Settings → Pages → Build and deployment → Source** を **GitHub Actions** に変更します。`master` ブランチからの公開設定から切り替えても、公開 URL は変わりません。
-4. 公開権限が制限されている場合は、**Settings → Actions → General → Workflow permissions** などで、このワークフローに `contents: read`、`pages: write`、`id-token: write` の使用を許可します。個人リポジトリで制限していない場合、PAT や追加の secrets は不要です。
-5. **Actions → GitHub Pages の公開 → Run workflow** から、ブランチ `main` を選んで実行します。以後は `main` への push で自動公開されます。
+4. **Settings → Environments → github-pages → Deployment branches and tags** で、`main` からの公開を許可します。ブランチを限定する場合は `Selected branches and tags` を選び、`main` を追加して公開不要の `master` の許可を外します。`master` ブランチ自体は削除しません。
+5. 公開権限が制限されている場合は、**Settings → Actions → General → Workflow permissions** などで、このワークフローに `contents: read`、`pages: write`、`id-token: write` の使用を許可します。個人リポジトリで制限していない場合、PAT や追加の secrets は不要です。
+6. **Actions → GitHub Pages の公開 → Run workflow** から、ブランチ `main` を選んで実行します。以後は `main` への push で自動公開されます。
 
-`github-pages` 環境で承認が必要な場合は、リポジトリの管理者が実行を承認してください。ブランチ制限を設定している場合は `main` からの公開を許可してください。
+`github-pages` 環境で実行前の承認が必要な場合は、リポジトリの管理者が承認してください。ブランチ制限の設定が不足していると、変換に成功しても公開が拒否されます。
 
 ## ファイル構成
 
