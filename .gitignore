@@ -4,3 +4,7 @@ _site/
 .jekyll-metadata
 .bundle/
 vendor/bundle/
+
+# Python のテストキャッシュ
+__pycache__/
+*.py[cod]
