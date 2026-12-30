@@ -1,0 +1,60 @@
+# main への push で、Markdown を変換して GitHub Pages に公開する。
+name: GitHub Pages の公開
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+# Pages の公開に必要な権限だけを付与する。
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 公開中の処理を中断せず、公開の同時実行を防ぐ。
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: ソースを取得する
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Ruby を準備する
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+
+      - name: Pages の情報を取得する
+        uses: actions/configure-pages@v6
+
+      - name: Markdown を HTML に変換する
+        run: bundle exec jekyll build --strict_front_matter
+        env:
+          JEKYLL_ENV: production
+
+      - name: 公開用のファイルをアップロードする
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: GitHub Pages に公開する
+        id: deployment
+        uses: actions/deploy-pages@v5

@@ -1,0 +1,12 @@
+# 依存の更新候補を毎月確認する。自動マージは行わない。
+version: 2
+updates:
+  - package-ecosystem: bundler
+    directory: /
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
