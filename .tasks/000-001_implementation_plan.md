@@ -44,3 +44,4 @@
 - 実公開の成功: [GitHub Pages の公開（実行 52861862576）](https://github.com/HiroshiOkada/hiroshiokada.github.com/actions/runs/52861862576) が成功した。Ruby の準備、Markdown の変換、成果物のアップロード、Pages への公開がすべて成功した。
 - 公開ページの確認: https://hiroshiokada.github.io/ の HTTP 200 と生成 HTML を確認した。日本語設定、タイトル、見出し、既存の全 5 件のリンクと説明、アイコンの内容が移行元と一致し、公開画像も HTTP 200 でリポジトリと同一の内容だった。
 - 最終設定の確認: 既定ブランチは `main`、公開元は GitHub Actions、環境の公開許可は `main` のみ、HTTPS は有効、Pages の状態は `built` と確認した。
+- push による自動公開の確認: 初回設定後に `main` へ記録を push し、[実行 52862277558](https://github.com/HiroshiOkada/hiroshiokada.github.com/actions/runs/52862277558) が手動の再実行や追加設定なしで成功した。`build` と `deploy` の両ジョブの成功を確認し、`main` への push だけで変換・アップロード・公開が行われることを確認した。
